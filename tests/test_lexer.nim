@@ -177,12 +177,27 @@ suite "lexer test suite":
     testScanString("\"\\x00\"", "", error = errEscapeHex)
     testScanString("\"\\u0011\"", "\x11")
 
-    ## surrogate pair
+    ## valid surrogate pairs
+    testScanString("\"\\ud834\\udd1e\"", toUTF8 Rune(0x1D11E))
+    testScanString("\"\\uD837\\udc3f\"", toUTF8 Rune(0x1DC3F))
+    testScanString("\"\\ud800\\udc00\"", toUTF8 Rune(0x10000))
+    testScanString("\"\\udbff\\udfff\"", toUTF8 Rune(0x10FFFF))
+
+    ## unpaired surrogates
     testScanString("\"\\uD800\"", "", error = errOrphanSurrogate)
-    testScanString("\"\\uDFFF\"", "\uDFFF")
+    testScanString("\"\\uD800n\"", "", error = errOrphanSurrogate)
+    testScanString("\"\\uD888\\u1234\"", "", error = errOrphanSurrogate)
+    testScanString("\"\\uDFFF\"", "", error = errOrphanSurrogate)
+
+    ## just outside the surrogate range
     testScanString("\"\\uD7FF\"", "\uD7FF")
     testScanString("\"\\uE000\"", "\uE000")
     testScanString("\"\\u0000\"", "\x00")
+
+    ## surrogate pair counts as 4 bytes against the limit
+    testScanString("\"\\ud83d\\ude00\"", toUTF8 Rune(0x1F600), limit = 4)
+    testScanString("\"\\ud83d\\ude00\"", "", limit = 3,
+      error = errStringLengthLimit)
 
     testScanString("\"\\u111\"", "", error = errHexCharExpected)
 
@@ -216,12 +231,26 @@ suite "lexer test suite":
     testScanString("\"\\x00\"", JsonVoid(), error = errEscapeHex)
     testScanString("\"\\u0011\"", JsonVoid())
 
-    # surrogate pair
+    # valid surrogate pairs
+    testScanString("\"\\ud834\\udd1e\"", JsonVoid())
+    testScanString("\"\\ud800\\udc00\"", JsonVoid())
+    testScanString("\"\\udbff\\udfff\"", JsonVoid())
+
+    # unpaired surrogates
     testScanString("\"\\uD800\"", JsonVoid(), error = errOrphanSurrogate)
-    testScanString("\"\\uDFFF\"", JsonVoid())
+    testScanString("\"\\uD800n\"", JsonVoid(), error = errOrphanSurrogate)
+    testScanString("\"\\uD888\\u1234\"", JsonVoid(), error = errOrphanSurrogate)
+    testScanString("\"\\uDFFF\"", JsonVoid(), error = errOrphanSurrogate)
+
+    # just outside the surrogate range
     testScanString("\"\\uD7FF\"", JsonVoid())
     testScanString("\"\\uE000\"", JsonVoid())
     testScanString("\"\\u0000\"", JsonVoid())
+
+    # surrogate pair counts as 4 bytes against the limit
+    testScanString("\"\\ud83d\\ude00\"", JsonVoid(), limit = 4)
+    testScanString("\"\\ud83d\\ude00\"", JsonVoid(), limit = 3,
+      error = errStringLengthLimit)
 
     testScanString("\"\\u111\"", JsonVoid(), error = errHexCharExpected)
 

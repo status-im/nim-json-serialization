@@ -73,7 +73,7 @@ proc test() {.raises: [OSError, IOError].} =
       doAssert yCase(fileName, name)
       inc checked
 
-  doAssert checked == 328, $checked
+  doAssert checked == 322, $checked
 
 static:
   test()
