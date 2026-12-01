@@ -85,52 +85,6 @@ proc tokKind*(r: var JsonReader): JsonValueKind
   result = r.lex.tokKind
   r.checkError
 
-proc parseString*(
-    r: var JsonReader,
-    limit: int): string {.raises: [IOError, JsonReaderError].}
-
-proc parseString*(
-    r: var JsonReader): string {.raises: [IOError, JsonReaderError].}
-
-proc doParseStringView(
-    r: var JsonReader,
-    buf: var string, limit: int
-): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
-    raises: [IOError, JsonReaderError].} =
-  if r.tokKind != JsonValueKind.String:
-    r.raiseParserError(errStringExpected)
-  let res = r.lex.scanStringView(buf, limit)
-  r.checkError
-  res
-
-proc doParseStringView(
-    r: var JsonReader, buf: var string
-): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
-    raises: [IOError, JsonReaderError].} =
-  r.doParseStringView(buf, r.lex.conf.stringLengthLimit)
-
-template parseStringView*(r: var JsonReader, limit: int): openArray[char] =
-  ## Variant of `parseString` that avoids copying the content when it does
-  ## not require unescaping. Returned view is only valid until `r` is reused.
-  var buf: string
-  when nimvm:
-    buf = r.parseString(limit)
-    buf.toOpenArray(0, buf.high)
-  else:
-    let (data, dataHigh) = r.doParseStringView(buf, limit)
-    data.toOpenArray(0, dataHigh)
-
-template parseStringView*(r: var JsonReader): openArray[char] =
-  ## Variant of `parseString` that avoids copying the content when it does
-  ## not require unescaping. Returned view is only valid until `r` is reused.
-  var buf: string
-  when nimvm:
-    buf = r.parseString()
-    buf.toOpenArray(0, buf.high)
-  else:
-    let (data, dataHigh) = r.doParseStringView(buf)
-    data.toOpenArray(0, dataHigh)
-
 # ------------------------------------------------------------------------------
 # Custom iterators
 # ------------------------------------------------------------------------------
@@ -245,6 +199,45 @@ proc parseString*(r: var JsonReader, limit: int): string
 proc parseString*(r: var JsonReader): string
        {.raises: [IOError, JsonReaderError].} =
   r.parseString(r.lex.conf.stringLengthLimit)
+
+proc doParseStringView(
+    r: var JsonReader,
+    buf: var string, limit: int
+): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
+    raises: [IOError, JsonReaderError].} =
+  if r.tokKind != JsonValueKind.String:
+    r.raiseParserError(errStringExpected)
+  let res = r.lex.scanStringView(buf, limit)
+  r.checkError
+  res
+
+proc doParseStringView(
+    r: var JsonReader, buf: var string
+): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
+    raises: [IOError, JsonReaderError].} =
+  r.doParseStringView(buf, r.lex.conf.stringLengthLimit)
+
+template parseStringView*(r: var JsonReader, limit: int): openArray[char] =
+  ## Variant of `parseString` that avoids copying the content when it does
+  ## not require unescaping. Returned view is only valid until `r` is reused.
+  var buf: string
+  when nimvm:
+    buf = r.parseString(limit)
+    buf.toOpenArray(0, buf.high)
+  else:
+    let (data, dataHigh) = r.doParseStringView(buf, limit)
+    data.toOpenArray(0, dataHigh)
+
+template parseStringView*(r: var JsonReader): openArray[char] =
+  ## Variant of `parseString` that avoids copying the content when it does
+  ## not require unescaping. Returned view is only valid until `r` is reused.
+  var buf: string
+  when nimvm:
+    buf = r.parseString()
+    buf.toOpenArray(0, buf.high)
+  else:
+    let (data, dataHigh) = r.doParseStringView(buf)
+    data.toOpenArray(0, dataHigh)
 
 proc parseBool*(r: var JsonReader): bool
        {.raises: [IOError, JsonReaderError].} =
