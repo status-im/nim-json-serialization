@@ -221,23 +221,31 @@ template parseStringView*(r: var JsonReader, limit: int): openArray[char] =
   ## Variant of `parseString` that avoids copying the content when it does
   ## not require unescaping. Returned view is only valid until `r` is reused.
   var buf: string
-  when nimvm:
-    buf = r.parseString(limit)
-    buf.toOpenArray(0, buf.high)
-  else:
+  when (NimMajor, NimMinor) >= (2, 4):
     let (data, dataHigh) = r.doParseStringView(buf, limit)
     data.toOpenArray(0, dataHigh)
+  else:
+    when nimvm:
+      buf = r.parseString(limit)
+      buf.toOpenArray(0, buf.high)
+    else:
+      let (data, dataHigh) = r.doParseStringView(buf, limit)
+      data.toOpenArray(0, dataHigh)
 
 template parseStringView*(r: var JsonReader): openArray[char] =
   ## Variant of `parseString` that avoids copying the content when it does
   ## not require unescaping. Returned view is only valid until `r` is reused.
   var buf: string
-  when nimvm:
-    buf = r.parseString()
-    buf.toOpenArray(0, buf.high)
-  else:
+  when (NimMajor, NimMinor) >= (2, 4):
     let (data, dataHigh) = r.doParseStringView(buf)
     data.toOpenArray(0, dataHigh)
+  else:
+    when nimvm:
+      buf = r.parseString()
+      buf.toOpenArray(0, buf.high)
+    else:
+      let (data, dataHigh) = r.doParseStringView(buf)
+      data.toOpenArray(0, dataHigh)
 
 proc parseBool*(r: var JsonReader): bool
        {.raises: [IOError, JsonReaderError].} =
