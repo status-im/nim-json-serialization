@@ -72,6 +72,7 @@ type
     err*: JsonErrorKind
     flags*: JsonReaderFlags
     conf*: JsonReaderConf
+    isIterating*: bool
 
     line*: int
     lineStartPos: int
@@ -372,6 +373,8 @@ func tokenStartCol*(lex: JsonLexer): int =
   1 + lex.tokenStart - lex.lineStartPos
 
 proc nonws*(lex: var JsonLexer): char {.gcsafe, raises: [IOError].} =
+  doAssert not lex.isIterating,
+    "the reader was used while iterating over a string borrowed from it"
   lex.skipWhitespace()
   lex.tokenStart = lex.stream.pos
   if lex.readable:
@@ -632,7 +635,8 @@ proc scanStringView*(
 ): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
     gcsafe, raises: [IOError].} =
   ## Variant of scanString that avoids copying into `buf` for content
-  ## that does not require unescaping. Reading from the stream again
+  ## that does not require unescaping. Otherwise, `buf` is overwritten
+  ## with the unescaped content. Reading from the stream again
   ## invalidates the returned buffer.
   let avail = lex.stream.span.len - 1  # Start after the opening quote
   if avail > 0:
@@ -644,6 +648,7 @@ proc scanStringView*(
       lex.stream.span.advance(i + 2)
       return (makeUncheckedArray(cast[ptr char](addr base[1])), i - 1)
 
+  buf.setLen(0)
   lex.scanString(buf, limit)
   (makeUncheckedArray baseAddr(buf), buf.high)
 

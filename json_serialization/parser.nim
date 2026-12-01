@@ -86,12 +86,15 @@ proc tokKind*(r: var JsonReader): JsonValueKind
   r.checkError
 
 proc parseString*(
-    r: var JsonReader, limit: int
-): string {.raises: [IOError, JsonReaderError].}
+    r: var JsonReader,
+    limit: int): string {.raises: [IOError, JsonReaderError].}
+
+proc parseString*(
+    r: var JsonReader): string {.raises: [IOError, JsonReaderError].}
 
 proc doParseStringView(
     r: var JsonReader,
-    limit: int, buf: var string
+    buf: var string, limit: int
 ): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
     raises: [IOError, JsonReaderError].} =
   if r.tokKind != JsonValueKind.String:
@@ -100,19 +103,33 @@ proc doParseStringView(
   r.checkError
   res
 
-template parseStringView*(
-    r: var JsonReader, limit: int
-): openArray[char] =
+proc doParseStringView(
+    r: var JsonReader, buf: var string
+): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
+    raises: [IOError, JsonReaderError].} =
+  r.doParseStringView(buf, r.lex.conf.stringLengthLimit)
+
+template parseStringView*(r: var JsonReader, limit: int): openArray[char] =
+  ## Variant of `parseString` that avoids copying the content when it does
+  ## not require unescaping. Returned view is only valid until `r` is reused.
   var buf: string
   when nimvm:
     buf = r.parseString(limit)
     buf.toOpenArray(0, buf.high)
   else:
-    let (data, dataHigh) = r.doParseStringView(limit, buf)
+    let (data, dataHigh) = r.doParseStringView(buf, limit)
     data.toOpenArray(0, dataHigh)
 
 template parseStringView*(r: var JsonReader): openArray[char] =
-  r.parseStringView(r.lex.conf.stringLengthLimit)
+  ## Variant of `parseString` that avoids copying the content when it does
+  ## not require unescaping. Returned view is only valid until `r` is reused.
+  var buf: string
+  when nimvm:
+    buf = r.parseString()
+    buf.toOpenArray(0, buf.high)
+  else:
+    let (data, dataHigh) = r.doParseStringView(buf)
+    data.toOpenArray(0, dataHigh)
 
 # ------------------------------------------------------------------------------
 # Custom iterators
@@ -151,12 +168,18 @@ proc customNumberHandler*(r: var JsonReader; handler: CustomNumberHandler)
   for c in val.exponent:
     handler(ExponentPart, ord(c) - ord('0'))
 
-proc customStringHandler*(r: var JsonReader; limit: int; handler: CustomStringHandler)
-       {.raises: [IOError, JsonReaderError].} =
-  ## Apply the `handler` argument function for parsing a String type
-  ## value.
-  for c in r.parseStringView(limit):
+proc applyStringHandler(
+    lex: var JsonLexer, data: openArray[char], handler: CustomStringHandler) =
+  lex.isIterating = true
+  for c in data:
     handler(c)
+  lex.isIterating = false
+
+proc customStringHandler*(
+    r: var JsonReader; limit: int; handler: CustomStringHandler
+) {.raises: [IOError, JsonReaderError].} =
+  ## Apply the `handler` argument function for parsing a String type value.
+  r.lex.applyStringHandler(r.parseStringView(limit), handler)
 
 template customIntValueIt*(r: var JsonReader; body: untyped) =
   ## Convenience wrapper around `customIntHandler()` for parsing integers.

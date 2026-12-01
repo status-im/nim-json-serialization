@@ -77,6 +77,15 @@ suite "Custom iterators":
       check text == "abc"
     customTest()
 
+  runtimeTest "customStringValueIt reentrancy":
+    var r = toReader "\"abc\" \"def\""
+    expect AssertionDefect:
+      r.customStringValueIt:
+        try:
+          discard r.parseString()
+        except CatchableError:
+          discard
+
 suite "Public parser":
   test "parseArray":
     proc parse(r: var JsonReader, list: var seq[bool])
