@@ -219,7 +219,8 @@ proc doParseStringView(
 
 template parseStringView*(r: var JsonReader, limit: int): openArray[char] =
   ## Variant of `parseString` that avoids copying the content when it does
-  ## not require unescaping. Returned view is only valid until `r` is reused.
+  ## not require unescaping. Returned view is only valid until `r` is reused
+  ## or the enclosing scope ends.
   var buf: string
   when (NimMajor, NimMinor) >= (2, 4):
     let (data, dataHigh) = r.doParseStringView(buf, limit)
@@ -234,7 +235,8 @@ template parseStringView*(r: var JsonReader, limit: int): openArray[char] =
 
 template parseStringView*(r: var JsonReader): openArray[char] =
   ## Variant of `parseString` that avoids copying the content when it does
-  ## not require unescaping. Returned view is only valid until `r` is reused.
+  ## not require unescaping. Returned view is only valid until `r` is reused
+  ## or the enclosing scope ends.
   var buf: string
   when (NimMajor, NimMinor) >= (2, 4):
     let (data, dataHigh) = r.doParseStringView(buf)
