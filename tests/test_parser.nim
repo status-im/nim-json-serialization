@@ -345,9 +345,21 @@ suite "Public parser":
     var r = toReader nested
     check r.parseAsString().string == nested
 
+  const
+    escapesInput = """{"k\u0065\"y": ["\u0041\n\\\/", "plain"]}"""
+    escapesOutput = """{"ke\"y":["A\n\\/","plain"]}"""
+
   test "parseAsString escapes":
-    var r = toReader """{"k\u0065\"y": ["\u0041\n\\\/", "plain"]}"""
-    check r.parseAsString().string == """{"ke\"y":["A\n\\/","plain"]}"""
+    var r = toReader escapesInput
+    check r.parseAsString().string == escapesOutput
+
+  runtimeTest "parseAsString escapes across pages":
+    for pageSize in [1, 3, 8]:
+      let buffers = PageBuffers.init(pageSize)
+      for c in escapesInput:
+        buffers.write(byte(c))
+      var r = JsonReader[Json].init(memoryInput(buffers))
+      check r.parseAsString().string == escapesOutput
 
   proc execParseObject(r: var JsonReader): int =
     r.parseObject(key):
