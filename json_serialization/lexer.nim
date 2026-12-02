@@ -14,7 +14,7 @@ import
   faststreams/inputs,
   types
 
-from stew/ptrops import makeUncheckedArray
+from stew/ptrops import baseAddr, makeUncheckedArray
 from stew/shims/struninit import setLenUninit2
 from faststreams/buffers import len, advance, data
 
@@ -72,6 +72,7 @@ type
     err*: JsonErrorKind
     flags*: JsonReaderFlags
     conf*: JsonReaderConf
+    isIterating*: bool
 
     line*: int
     lineStartPos: int
@@ -372,6 +373,8 @@ func tokenStartCol*(lex: JsonLexer): int =
   1 + lex.tokenStart - lex.lineStartPos
 
 proc nonws*(lex: var JsonLexer): char {.gcsafe, raises: [IOError].} =
+  doAssert not lex.isIterating,
+    "the reader was used while iterating over a string borrowed from it"
   lex.skipWhitespace()
   lex.tokenStart = lex.stream.pos
   if lex.readable:
@@ -554,9 +557,9 @@ proc scanString*[T](lex: var JsonLexer, val: var T, limit: int)
     else:
       let avail = lex.stream.span.len
       if avail > 0:
-        let
-          base = makeUncheckedArray(lex.stream.span.startAddr)
-          i = stringRunLen(lex.stream.span.data)
+        when T is string:
+          let base = makeUncheckedArray(lex.stream.span.startAddr)
+        let i = stringRunLen(lex.stream.span.data)
         if i > 0:
           var take = i
           let hitLimit = limit > 0 and strLen + take > limit
@@ -625,6 +628,29 @@ proc scanString*[T](lex: var JsonLexer, val: var T, limit: int)
       error errQuoteExpected
     else:
       appendVal c
+
+proc scanStringView*(
+    lex: var JsonLexer,
+    buf: var string, limit: int
+): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
+    gcsafe, raises: [IOError].} =
+  ## Variant of scanString that avoids copying into `buf` for content
+  ## that does not require unescaping. Otherwise, `buf` is overwritten
+  ## with the unescaped content. Reading from the stream again
+  ## invalidates the returned buffer.
+  let avail = lex.stream.span.len - 1  # Start after the opening quote
+  if avail > 0:
+    let
+      base = makeUncheckedArray(lex.stream.span.startAddr)
+      scanLen = if limit > 0 and limit < avail: limit + 1 else: avail
+      i = stringRunLen(base.toOpenArray(1, scanLen))
+    if i < scanLen and base[i + 1] == '"'.byte:
+      lex.stream.span.advance(i + 2)
+      return (makeUncheckedArray(cast[ptr char](addr base[1])), i - 1)
+
+  buf.setLen(0)
+  lex.scanString(buf, limit)
+  (makeUncheckedArray baseAddr(buf), buf.high)
 
 proc scanValue*[T](lex: var JsonLexer, val: var T)
                    {.gcsafe, raises: [IOError].}

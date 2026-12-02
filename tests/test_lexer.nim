@@ -265,6 +265,18 @@ suite "lexer test suite":
         testScanString(
           "\"" & plain & "b\"", plain, limit = n, error = errStringLengthLimit)
 
+  runtimeTest "scanStringView":
+    var
+      stream = unsafeMemoryInput("\"a\\nb\" \"cd\" \"e\\tf\"")
+      lex = init(JsonLexer, stream)
+      buf: string
+    for expected in ["a\nb", "cd", "e\tf"]:
+      check lex.tokKind == JsonValueKind.String
+      let (data, dataHigh) = lex.scanStringView(buf, 0)
+      check:
+        lex.err == errNone
+        data.toOpenArray(0, dataHigh).substr() == expected
+
   test "scanNumber integer part string":
     testScanNumber("0", "0")
     testScanNumber("+0", "+0")

@@ -122,18 +122,18 @@ proc customNumberHandler*(r: var JsonReader; handler: CustomNumberHandler)
   for c in val.exponent:
     handler(ExponentPart, ord(c) - ord('0'))
 
-proc customStringHandler*(r: var JsonReader; limit: int; handler: CustomStringHandler)
-       {.raises: [IOError, JsonReaderError].} =
-  ## Apply the `handler` argument function for parsing a String type
-  ## value.
-  # TODO: remove temporary token
-  if r.tokKind != JsonValueKind.String:
-    r.raiseParserError(errStringExpected)
-  var val: string
-  r.lex.scanString(val, limit)
-  r.checkError
-  for c in val:
+proc applyStringHandler(
+    lex: var JsonLexer, data: openArray[char], handler: CustomStringHandler) =
+  lex.isIterating = true
+  for c in data:
     handler(c)
+  lex.isIterating = false
+
+proc customStringHandler*(
+    r: var JsonReader; limit: int; handler: CustomStringHandler
+) {.raises: [IOError, JsonReaderError].} =
+  ## Apply the `handler` argument function for parsing a String type value.
+  r.lex.applyStringHandler(r.parseStringView(limit), handler)
 
 template customIntValueIt*(r: var JsonReader; body: untyped) =
   ## Convenience wrapper around `customIntHandler()` for parsing integers.
@@ -160,6 +160,7 @@ template customNumberValueIt*(r: var JsonReader; body: untyped) =
 
 # !!!: don't change limit from untyped to int, it will trigger Nim bug
 # the second overloaded customStringValueIt will fail to compile
+# https://github.com/nim-lang/Nim/issues/14827
 template customStringValueIt*(r: var JsonReader; limit: untyped; body: untyped) =
   ## Convenience wrapper around `customStringHandler()` for parsing a text
   ## terminating with a double quote character '"'.
@@ -198,6 +199,55 @@ proc parseString*(r: var JsonReader, limit: int): string
 proc parseString*(r: var JsonReader): string
        {.raises: [IOError, JsonReaderError].} =
   r.parseString(r.lex.conf.stringLengthLimit)
+
+proc doParseStringView(
+    r: var JsonReader,
+    buf: var string, limit: int
+): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
+    raises: [IOError, JsonReaderError].} =
+  if r.tokKind != JsonValueKind.String:
+    r.raiseParserError(errStringExpected)
+  let res = r.lex.scanStringView(buf, limit)
+  r.checkError
+  res
+
+proc doParseStringView(
+    r: var JsonReader, buf: var string
+): tuple[data: ptr UncheckedArray[char], dataHigh: int] {.
+    raises: [IOError, JsonReaderError].} =
+  r.doParseStringView(buf, r.lex.conf.stringLengthLimit)
+
+template parseStringView*(r: var JsonReader, limit: int): openArray[char] =
+  ## Variant of `parseString` that avoids copying the content when it does
+  ## not require unescaping. Returned view is only valid until `r` is reused
+  ## or the enclosing scope ends.
+  var buf: string
+  when (NimMajor, NimMinor) >= (2, 4):
+    let (data, dataHigh) = r.doParseStringView(buf, limit)
+    data.toOpenArray(0, dataHigh)
+  else:
+    when nimvm:
+      buf = r.parseString(limit)
+      buf.toOpenArray(0, buf.high)
+    else:
+      let (data, dataHigh) = r.doParseStringView(buf, limit)
+      data.toOpenArray(0, dataHigh)
+
+template parseStringView*(r: var JsonReader): openArray[char] =
+  ## Variant of `parseString` that avoids copying the content when it does
+  ## not require unescaping. Returned view is only valid until `r` is reused
+  ## or the enclosing scope ends.
+  var buf: string
+  when (NimMajor, NimMinor) >= (2, 4):
+    let (data, dataHigh) = r.doParseStringView(buf)
+    data.toOpenArray(0, dataHigh)
+  else:
+    when nimvm:
+      buf = r.parseString()
+      buf.toOpenArray(0, buf.high)
+    else:
+      let (data, dataHigh) = r.doParseStringView(buf)
+      data.toOpenArray(0, dataHigh)
 
 proc parseBool*(r: var JsonReader): bool
        {.raises: [IOError, JsonReaderError].} =
