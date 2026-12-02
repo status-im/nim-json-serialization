@@ -51,7 +51,6 @@ template raiseParserError(r: var JsonReader, err: JsonErrorKind) =
   r.raiseUnexpectedValue($err)
 
 func addEscapedJson(val: var string, s: string) =
-  val.add '"'
   var scratch = newString(1)
   var i = 0
   let n = s.len
@@ -70,7 +69,6 @@ func addEscapedJson(val: var string, s: string) =
       scratch[0] = s[i]
       escapeJsonUnquoted(scratch, val)
       inc i
-  val.add '"'
 
 # ------------------------------------------------------------------------------
 # Public helpers
@@ -361,11 +359,33 @@ proc parseFloat*(r: var JsonReader, T: type SomeFloat): T
   r.checkError
   r.toFloat(val, T)
 
+proc parseStringAsString(r: var JsonReader, val: var string)
+       {.raises: [IOError, JsonReaderError].} =
+  doAssert char(r.lex.stream.peek) == '"'
+  let
+    start = val.len
+    startPos = r.lex.stream.pos
+  val.add '"'
+  r.lex.scanString(val, r.lex.conf.stringLengthLimit)
+  r.checkError
+  # Escape sequences take more input than what they decode to, so only a
+  # string that took more than its content and quotes can need escaping
+  if r.lex.stream.pos - startPos != val.len - start + 1:
+    var first = start + 1
+    while first < val.len and val[first] >= ' ' and
+        val[first] != '"' and val[first] != '\\':
+      inc first
+    if first < val.len:
+      let tail = val.substr(first)
+      val.setLen(first)
+      val.addEscapedJson(tail)
+  val.add '"'
+
 proc parseAsString*(r: var JsonReader, val: var string)
        {.raises: [IOError, JsonReaderError].} =
   case r.tokKind
   of JsonValueKind.String:
-    val.addEscapedJson(r.parseString())
+    r.parseStringAsString(val)
   of JsonValueKind.Number:
     r.lex.scanNumber(val)
     r.checkError
@@ -378,7 +398,7 @@ proc parseAsString*(r: var JsonReader, val: var string)
     do: # comma action
       val.add ','
     do: # key action
-      val.addEscapedJson(r.parseString())
+      r.parseStringAsString(val)
     do: # value action
       val.add ':'
       r.parseAsString(val)

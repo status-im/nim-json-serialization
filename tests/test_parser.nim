@@ -18,7 +18,7 @@ import
   ./utils
 
 from std/os import splitPath, walkDirRec
-from std/strutils import startsWith
+from std/strutils import repeat, startsWith
 from stew/ptrops import baseAddr
 
 createJsonFlavor NullFields,
@@ -337,6 +337,17 @@ suite "Public parser":
     var y = toReader("""{"something":null, "bool":null, "string":null}""")
     let yy = y.parseAsString()
     check yy.string == """{"something":null,"bool":null,"string":null}"""
+
+  test "parseAsString nested":
+    let
+      depth = defaultJsonReaderConf.nestedDepthLimit
+      nested = "[".repeat(depth) & "]".repeat(depth)
+    var r = toReader nested
+    check r.parseAsString().string == nested
+
+  test "parseAsString escapes":
+    var r = toReader """{"k\u0065\"y": ["\u0041\n\\\/", "plain"]}"""
+    check r.parseAsString().string == """{"ke\"y":["A\n\\/","plain"]}"""
 
   proc execParseObject(r: var JsonReader): int =
     r.parseObject(key):
