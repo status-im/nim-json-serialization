@@ -12,37 +12,40 @@ nim	checkError	json_serialization/parser.html#checkError.t,JsonReader	template c
 nim	tokKind	json_serialization/parser.html#tokKind,JsonReader	proc tokKind(r: var JsonReader): JsonValueKind		83
 nim	customIntHandler	json_serialization/parser.html#customIntHandler,JsonReader,CustomIntHandler	proc customIntHandler(r: var JsonReader; handler: CustomIntHandler)		92
 nim	customNumberHandler	json_serialization/parser.html#customNumberHandler,JsonReader,CustomNumberHandler	proc customNumberHandler(r: var JsonReader; handler: CustomNumberHandler)		107
-nim	customStringHandler	json_serialization/parser.html#customStringHandler,JsonReader,int,CustomStringHandler	proc customStringHandler(r: var JsonReader; limit: int; handler: CustomStringHandler)		125
+nim	customStringHandler	json_serialization/parser.html#customStringHandler,JsonReader,int,CustomStringHandler	proc customStringHandler(r: var JsonReader; limit: int; handler: CustomStringHandler)		132
 nim	customIntValueIt	json_serialization/parser.html#customIntValueIt.t,JsonReader,untyped	template customIntValueIt(r: var JsonReader; body: untyped)		138
 nim	customNumberValueIt	json_serialization/parser.html#customNumberValueIt.t,JsonReader,untyped	template customNumberValueIt(r: var JsonReader; body: untyped)		149
-nim	customStringValueIt	json_serialization/parser.html#customStringValueIt.t,JsonReader,untyped,untyped	template customStringValueIt(r: var JsonReader; limit: untyped; body: untyped)		163
-nim	customStringValueIt	json_serialization/parser.html#customStringValueIt.t,JsonReader,untyped	template customStringValueIt(r: var JsonReader; body: untyped)		175
-nim	parseString	json_serialization/parser.html#parseString,JsonReader,int	proc parseString(r: var JsonReader; limit: int): string		191
-nim	parseString	json_serialization/parser.html#parseString,JsonReader	proc parseString(r: var JsonReader): string		198
-nim	parseBool	json_serialization/parser.html#parseBool,JsonReader	proc parseBool(r: var JsonReader): bool		202
-nim	parseNull	json_serialization/parser.html#parseNull,JsonReader	proc parseNull(r: var JsonReader)		209
-nim	parseNumber	json_serialization/parser.html#parseNumber.t,JsonReader,type	template parseNumber(r: var JsonReader; T: type): auto		223
-nim	parseNumber	json_serialization/parser.html#parseNumber,JsonReader,JsonNumber	proc parseNumber(r: var JsonReader; val: var JsonNumber)		230
-nim	toInt	json_serialization/parser.html#toInt,JsonReader,JsonNumber,typeSomeSignedInt,bool	proc toInt(r: var JsonReader; val: JsonNumber; T: type SomeSignedInt; portable: bool): T:type		237
-nim	toInt	json_serialization/parser.html#toInt,JsonReader,JsonNumber,typeSomeUnsignedInt,bool	proc toInt(r: var JsonReader; val: JsonNumber; T: type SomeUnsignedInt;\n      portable: bool): T:type		256
-nim	parseInt	json_serialization/parser.html#parseInt,JsonReader,typeSomeInteger,bool	proc parseInt(r: var JsonReader; T: type SomeInteger; portable: bool = false): T:type		268
-nim	toFloat	json_serialization/parser.html#toFloat,JsonReader,JsonNumber,typeSomeFloat	proc toFloat(r: var JsonReader; val: JsonNumber; T: type SomeFloat): T:type		279
-nim	parseFloat	json_serialization/parser.html#parseFloat,JsonReader,typeSomeFloat	proc parseFloat(r: var JsonReader; T: type SomeFloat): T:type		305
-nim	parseAsString	json_serialization/parser.html#parseAsString,JsonReader,string	proc parseAsString(r: var JsonReader; val: var string)		314
-nim	parseAsString	json_serialization/parser.html#parseAsString,JsonReader	proc parseAsString(r: var JsonReader): JsonString		358
-nim	parseValue	json_serialization/parser.html#parseValue.t,JsonReader,type	template parseValue(r: var JsonReader; T: type): auto		369
-nim	parseValue	json_serialization/parser.html#parseValue,JsonReader,JsonValueRef	proc parseValue(r: var JsonReader; val: var JsonValueRef)		376
-nim	parseArray	json_serialization/parser.html#parseArray.t,JsonReader,untyped	template parseArray(r: var JsonReader; body: untyped)		381
-nim	parseArray	json_serialization/parser.html#parseArray.t,JsonReader,untyped,untyped	template parseArray(r: var JsonReader; idx: untyped; body: untyped)		390
-nim	parseObject	json_serialization/parser.html#parseObject.t,JsonReader,untyped,untyped	template parseObject(r: var JsonReader; key: untyped; body: untyped)		399
-nim	parseObjectWithoutSkip	json_serialization/parser.html#parseObjectWithoutSkip.t,JsonReader,untyped,untyped	template parseObjectWithoutSkip(r: var JsonReader; key: untyped; body: untyped)		418
-nim	parseObjectSkipNullFields	json_serialization/parser.html#parseObjectSkipNullFields.t,JsonReader,untyped,untyped	template parseObjectSkipNullFields(r: var JsonReader; key: untyped; body: untyped)		431
-nim	parseObjectCustomKey	json_serialization/parser.html#parseObjectCustomKey.t,JsonReader,untyped,untyped	template parseObjectCustomKey(r: var JsonReader; keyAction: untyped; body: untyped)		444
-nim	parseJsonNode	json_serialization/parser.html#parseJsonNode,JsonReader	proc parseJsonNode(r: var JsonReader): JsonNode		467
-nim	skipSingleJsValue	json_serialization/parser.html#skipSingleJsValue,JsonLexer	proc skipSingleJsValue(lex: var JsonLexer)		525
-nim	skipSingleJsValue	json_serialization/parser.html#skipSingleJsValue.t,JsonReader	template skipSingleJsValue(r: var JsonReader)		531
-nimgrp	toint	json_serialization/parser.html#toInt-procs-all	proc		237
-nimgrp	parsestring	json_serialization/parser.html#parseString-procs-all	proc		191
-nimgrp	parseasstring	json_serialization/parser.html#parseAsString-procs-all	proc		314
-nimgrp	customstringvalueit	json_serialization/parser.html#customStringValueIt-templates-all	template		163
-nimgrp	parsearray	json_serialization/parser.html#parseArray-templates-all	template		381
+nim	customStringValueIt	json_serialization/parser.html#customStringValueIt.t,JsonReader,untyped,untyped	template customStringValueIt(r: var JsonReader; limit: untyped; body: untyped)		164
+nim	customStringValueIt	json_serialization/parser.html#customStringValueIt.t,JsonReader,untyped	template customStringValueIt(r: var JsonReader; body: untyped)		176
+nim	parseString	json_serialization/parser.html#parseString,JsonReader,int	proc parseString(r: var JsonReader; limit: int): string		192
+nim	parseString	json_serialization/parser.html#parseString,JsonReader	proc parseString(r: var JsonReader): string		199
+nim	parseStringView	json_serialization/parser.html#parseStringView.t,JsonReader,int	template parseStringView(r: var JsonReader; limit: int): openArray[char]		220
+nim	parseStringView	json_serialization/parser.html#parseStringView.t,JsonReader	template parseStringView(r: var JsonReader): openArray[char]		236
+nim	parseBool	json_serialization/parser.html#parseBool,JsonReader	proc parseBool(r: var JsonReader): bool		252
+nim	parseNull	json_serialization/parser.html#parseNull,JsonReader	proc parseNull(r: var JsonReader)		259
+nim	parseNumber	json_serialization/parser.html#parseNumber.t,JsonReader,type	template parseNumber(r: var JsonReader; T: type): auto		273
+nim	parseNumber	json_serialization/parser.html#parseNumber,JsonReader,JsonNumber	proc parseNumber(r: var JsonReader; val: var JsonNumber)		280
+nim	toInt	json_serialization/parser.html#toInt,JsonReader,JsonNumber,typeSomeSignedInt,bool	proc toInt(r: var JsonReader; val: JsonNumber; T: type SomeSignedInt; portable: bool): T:type		287
+nim	toInt	json_serialization/parser.html#toInt,JsonReader,JsonNumber,typeSomeUnsignedInt,bool	proc toInt(r: var JsonReader; val: JsonNumber; T: type SomeUnsignedInt;\n      portable: bool): T:type		306
+nim	parseInt	json_serialization/parser.html#parseInt,JsonReader,typeSomeInteger,bool	proc parseInt(r: var JsonReader; T: type SomeInteger; portable: bool = false): T:type		318
+nim	toFloat	json_serialization/parser.html#toFloat,JsonReader,JsonNumber,typeSomeFloat	proc toFloat(r: var JsonReader; val: JsonNumber; T: type SomeFloat): T:type		329
+nim	parseFloat	json_serialization/parser.html#parseFloat,JsonReader,typeSomeFloat	proc parseFloat(r: var JsonReader; T: type SomeFloat): T:type		355
+nim	parseAsString	json_serialization/parser.html#parseAsString,JsonReader,string	proc parseAsString(r: var JsonReader; val: var string)		364
+nim	parseAsString	json_serialization/parser.html#parseAsString,JsonReader	proc parseAsString(r: var JsonReader): JsonString		408
+nim	parseValue	json_serialization/parser.html#parseValue.t,JsonReader,type	template parseValue(r: var JsonReader; T: type): auto		419
+nim	parseValue	json_serialization/parser.html#parseValue,JsonReader,JsonValueRef	proc parseValue(r: var JsonReader; val: var JsonValueRef)		426
+nim	parseArray	json_serialization/parser.html#parseArray.t,JsonReader,untyped	template parseArray(r: var JsonReader; body: untyped)		431
+nim	parseArray	json_serialization/parser.html#parseArray.t,JsonReader,untyped,untyped	template parseArray(r: var JsonReader; idx: untyped; body: untyped)		440
+nim	parseObject	json_serialization/parser.html#parseObject.t,JsonReader,untyped,untyped	template parseObject(r: var JsonReader; key: untyped; body: untyped)		449
+nim	parseObjectWithoutSkip	json_serialization/parser.html#parseObjectWithoutSkip.t,JsonReader,untyped,untyped	template parseObjectWithoutSkip(r: var JsonReader; key: untyped; body: untyped)		468
+nim	parseObjectSkipNullFields	json_serialization/parser.html#parseObjectSkipNullFields.t,JsonReader,untyped,untyped	template parseObjectSkipNullFields(r: var JsonReader; key: untyped; body: untyped)		481
+nim	parseObjectCustomKey	json_serialization/parser.html#parseObjectCustomKey.t,JsonReader,untyped,untyped	template parseObjectCustomKey(r: var JsonReader; keyAction: untyped; body: untyped)		494
+nim	parseJsonNode	json_serialization/parser.html#parseJsonNode,JsonReader	proc parseJsonNode(r: var JsonReader): JsonNode		517
+nim	skipSingleJsValue	json_serialization/parser.html#skipSingleJsValue,JsonLexer	proc skipSingleJsValue(lex: var JsonLexer)		575
+nim	skipSingleJsValue	json_serialization/parser.html#skipSingleJsValue.t,JsonReader	template skipSingleJsValue(r: var JsonReader)		581
+nimgrp	toint	json_serialization/parser.html#toInt-procs-all	proc		287
+nimgrp	parsestring	json_serialization/parser.html#parseString-procs-all	proc		192
+nimgrp	parseasstring	json_serialization/parser.html#parseAsString-procs-all	proc		364
+nimgrp	customstringvalueit	json_serialization/parser.html#customStringValueIt-templates-all	template		164
+nimgrp	parsestringview	json_serialization/parser.html#parseStringView-templates-all	template		220
+nimgrp	parsearray	json_serialization/parser.html#parseArray-templates-all	template		431

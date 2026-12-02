@@ -97,6 +97,7 @@
   err*: JsonErrorKind
   flags*: JsonReaderFlags
   conf*: JsonReaderConf
+  isIterating*: bool
   line*: int">JsonLexer</a></li>
 
     </ul>
@@ -148,6 +149,12 @@
 </ul>
 <ul class="simple nested-toc-section">scanString
   <li><a class="reference" href="#scanString%2CJsonLexer%2CT%2Cint" title="scanString[T](lex: var JsonLexer; val: var T; limit: int)">scanString[T](lex: var JsonLexer; val: var T; limit: int)</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">scanStringView
+  <li><a class="reference" href="#scanStringView%2CJsonLexer%2Cstring%2Cint" title="scanStringView(lex: var JsonLexer; buf: var string; limit: int): tuple[
+    data: ptr UncheckedArray[char], dataHigh: int]">scanStringView(lex: var JsonLexer; buf: var string; limit: int): tuple[
+    data: ptr UncheckedArray[char], dataHigh: int]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">scanValue
@@ -261,6 +268,7 @@
   <span class="Identifier">err</span><span class="Operator">*</span><span class="Other">:</span> <a href="#JsonErrorKind"><span class="Identifier">JsonErrorKind</span></a>
   <span class="Identifier">flags</span><span class="Operator">*</span><span class="Other">:</span> <a href="types.html#JsonReaderFlags"><span class="Identifier">JsonReaderFlags</span></a>
   <span class="Identifier">conf</span><span class="Operator">*</span><span class="Other">:</span> <a href="types.html#JsonReaderConf"><span class="Identifier">JsonReaderConf</span></a>
+  <span class="Identifier">isIterating</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
   <span class="Identifier">line</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">int</span></pre></dt>
   <dd>
     
@@ -282,8 +290,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L368" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L368" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L369" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L369" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -298,8 +306,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L349" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L349" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L350" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L350" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -311,8 +319,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L365" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L365" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L366" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L366" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -325,8 +333,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L374" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L374" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L375" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L375" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -339,8 +347,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L823" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L823" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L849" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L849" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -353,8 +361,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L380" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L380" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L383" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L383" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -367,8 +375,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L404" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L404" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L407" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L407" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -381,8 +389,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L415" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L415" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L418" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L418" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -395,8 +403,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L714" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L714" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L740" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L740" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -409,8 +417,23 @@
   <dd>
     
     scanInt only accepts <tt class="docutils literal"><span class="pre"><span class="Identifier">string</span></span></tt> or <tt class="docutils literal"><span class="pre"><span class="Identifier">JsonVoid</span></span></tt> If all goes ok, parsed-value is returned. If exceeds string length limit, lex.err = errStringLengthLimit.
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L517" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L517" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L520" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L520" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="scanStringView-procs-all">
+  <div id="scanStringView,JsonLexer,string,int">
+  <dt><pre><span class="Keyword">proc</span> <a href="#scanStringView%2CJsonLexer%2Cstring%2Cint"><span class="Identifier">scanStringView</span></a><span class="Other">(</span><span class="Identifier">lex</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#JsonLexer"><span class="Identifier">JsonLexer</span></a><span class="Other">;</span> <span class="Identifier">buf</span><span class="Other">:</span> <span class="Keyword">var</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">limit</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">)</span><span class="Other">:</span> <span class="Keyword">tuple</span><span class="Other">[</span>
+    <span class="Identifier">data</span><span class="Other">:</span> <span class="Keyword">ptr</span> <span class="Identifier">UncheckedArray</span><span class="Other">[</span><span class="Identifier">char</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">dataHigh</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">gcsafe</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">IOError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">gcsafe</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Variant of scanString that avoids copying into <tt class="docutils literal"><span class="pre"><span class="Identifier">buf</span></span></tt> for content that does not require unescaping. Otherwise, <tt class="docutils literal"><span class="pre"><span class="Identifier">buf</span></span></tt> is overwritten with the unescaped content. Reading from the stream again invalidates the returned buffer.
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L632" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L632" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -423,8 +446,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L629" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L629" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L655" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L655" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -437,8 +460,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L371" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L371" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L372" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L372" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -451,8 +474,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L632" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L632" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L658" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L658" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -473,8 +496,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L758" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L758" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L784" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L784" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -489,8 +512,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L635" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L635" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L661" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L661" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -512,7 +535,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-11-06 07:33:43 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-02 08:10:32 UTC</small>
       </div>
     </div>
   </div>

@@ -415,6 +415,8 @@ readObject(r: var JsonReader, KeyType: type, ValueType: type): (KeyType, ValueTy
 <pre><code class="language-nim">tokKind(r: var JsonReader): JsonValueKind
 parseString(r: var JsonReader, limit: int): string
 parseString(r: var JsonReader): string
+parseStringView(r: var JsonReader, limit: int): openArray[char]
+parseStringView(r: var JsonReader): openArray[char]
 parseBool(r: var JsonReader): bool
 parseNull(r: var JsonReader)
 parseNumber(r: var JsonReader, T: type): JsonNumber[T: string or uint64]

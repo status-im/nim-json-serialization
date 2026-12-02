@@ -707,6 +707,12 @@
           <li><a class="reference external"
           data-doc-search-tag="parser: proc parseString(r: var JsonReader; limit: int): string" href="json_serialization/parser.html#parseString%2CJsonReader%2Cint">parser: proc parseString(r: var JsonReader; limit: int): string</a></li>
           </ul></dd>
+<dt><a name="parseStringView" href="#parseStringView"><span>parseStringView:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="parser: template parseStringView(r: var JsonReader): openArray[char]" href="json_serialization/parser.html#parseStringView.t%2CJsonReader">parser: template parseStringView(r: var JsonReader): openArray[char]</a></li>
+          <li><a class="reference external"
+          data-doc-search-tag="parser: template parseStringView(r: var JsonReader; limit: int): openArray[char]" href="json_serialization/parser.html#parseStringView.t%2CJsonReader%2Cint">parser: template parseStringView(r: var JsonReader; limit: int): openArray[char]</a></li>
+          </ul></dd>
 <dt><a name="parseValue" href="#parseValue"><span>parseValue:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="parser: proc parseValue(r: var JsonReader; val: var JsonValueRef)" href="json_serialization/parser.html#parseValue%2CJsonReader%2CJsonValueRef">parser: proc parseValue(r: var JsonReader; val: var JsonValueRef)</a></li>
@@ -804,6 +810,12 @@
 <dt><a name="scanString" href="#scanString"><span>scanString:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="lexer: proc scanString[T](lex: var JsonLexer; val: var T; limit: int)" href="json_serialization/lexer.html#scanString%2CJsonLexer%2CT%2Cint">lexer: proc scanString[T](lex: var JsonLexer; val: var T; limit: int)</a></li>
+          </ul></dd>
+<dt><a name="scanStringView" href="#scanStringView"><span>scanStringView:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="lexer: proc scanStringView(lex: var JsonLexer; buf: var string; limit: int): tuple[
+    data: ptr UncheckedArray[char], dataHigh: int]" href="json_serialization/lexer.html#scanStringView%2CJsonLexer%2Cstring%2Cint">lexer: proc scanStringView(lex: var JsonLexer; buf: var string; limit: int): tuple[
+    data: ptr UncheckedArray[char], dataHigh: int]</a></li>
           </ul></dd>
 <dt><a name="scanValue" href="#scanValue"><span>scanValue:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -971,7 +983,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-11-06 07:33:44 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-02 08:10:32 UTC</small>
       </div>
     </div>
   </div>
