@@ -53,10 +53,10 @@ nim	scanBool	json_serialization/lexer.html#scanBool,JsonLexer	proc scanBool(lex:
 nim	scanNull	json_serialization/lexer.html#scanNull,JsonLexer	proc scanNull(lex: var JsonLexer)		407
 nim	scanNumber	json_serialization/lexer.html#scanNumber,JsonLexer,T	proc scanNumber[T](lex: var JsonLexer; val: var T)		418
 nim	scanString	json_serialization/lexer.html#scanString,JsonLexer,T,int	proc scanString[T](lex: var JsonLexer; val: var T; limit: int)		520
-nim	scanStringView	json_serialization/lexer.html#scanStringView,JsonLexer,string,int	proc scanStringView(lex: var JsonLexer; buf: var string; limit: int): tuple[\n    data: ptr UncheckedArray[char], dataHigh: int]		632
-nim	scanValue	json_serialization/lexer.html#scanValue,JsonLexer,T	proc scanValue[T](lex: var JsonLexer; val: var T)		655
-nim	tokKind	json_serialization/lexer.html#tokKind,JsonLexer	proc tokKind(lex: var JsonLexer): JsonValueKind		658
-nim	parseObjectImpl	json_serialization/lexer.html#parseObjectImpl.t,JsonLexer,static[bool],untyped,untyped,untyped,untyped,untyped,untyped	template parseObjectImpl(lex: JsonLexer; skipNullFields: static[bool];\n                actionInitial: untyped; actionClosing: untyped;\n                actionComma: untyped; actionKey: untyped; actionValue: untyped;\n                actionError: untyped)		661
-nim	scanObject	json_serialization/lexer.html#scanObject,JsonLexer,T	proc scanObject[T](lex: var JsonLexer; val: var T)		740
-nim	parseArrayImpl	json_serialization/lexer.html#parseArrayImpl.t,JsonLexer,untyped,untyped,untyped,untyped,untyped,untyped	template parseArrayImpl(lex: JsonLexer; numElem: untyped; actionInitial: untyped;\n               actionClosing: untyped; actionComma: untyped;\n               actionValue: untyped; actionError: untyped)		784
-nim	scanArray	json_serialization/lexer.html#scanArray,JsonLexer,T	proc scanArray[T](lex: var JsonLexer; val: var T)		849
+nim	scanStringView	json_serialization/lexer.html#scanStringView,JsonLexer,string,int	proc scanStringView(lex: var JsonLexer; buf: var string; limit: int): tuple[\n    data: ptr UncheckedArray[char], dataHigh: int]		647
+nim	scanValue	json_serialization/lexer.html#scanValue,JsonLexer,T	proc scanValue[T](lex: var JsonLexer; val: var T)		670
+nim	tokKind	json_serialization/lexer.html#tokKind,JsonLexer	proc tokKind(lex: var JsonLexer): JsonValueKind		673
+nim	parseObjectImpl	json_serialization/lexer.html#parseObjectImpl.t,JsonLexer,static[bool],untyped,untyped,untyped,untyped,untyped,untyped	template parseObjectImpl(lex: JsonLexer; skipNullFields: static[bool];\n                actionInitial: untyped; actionClosing: untyped;\n                actionComma: untyped; actionKey: untyped; actionValue: untyped;\n                actionError: untyped)		676
+nim	scanObject	json_serialization/lexer.html#scanObject,JsonLexer,T	proc scanObject[T](lex: var JsonLexer; val: var T)		755
+nim	parseArrayImpl	json_serialization/lexer.html#parseArrayImpl.t,JsonLexer,untyped,untyped,untyped,untyped,untyped,untyped	template parseArrayImpl(lex: JsonLexer; numElem: untyped; actionInitial: untyped;\n               actionClosing: untyped; actionComma: untyped;\n               actionValue: untyped; actionError: untyped)		799
+nim	scanArray	json_serialization/lexer.html#scanArray,JsonLexer,T	proc scanArray[T](lex: var JsonLexer; val: var T)		864

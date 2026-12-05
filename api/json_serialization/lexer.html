@@ -75,7 +75,8 @@
   errUnexpectedEof = &quot;unexpected end of file&quot;,
   errCommentExpected = &quot;comment expected&quot;,
   errBoolExpected = &quot;boolean value expected&quot;,
-  errNullExpected = &quot;null value expected&quot;, errCommentNotAllowed = &quot;comment not allowed, please set \'allowComments\' flag&quot;, errTrailingComma = &quot;trailing comma not allowed, please set \'trailingComma\' flag&quot;, errOrphanSurrogate = &quot;unicode surrogates must be followed by another unicode character&quot;,
+  errNullExpected = &quot;null value expected&quot;, errCommentNotAllowed = &quot;comment not allowed, please set \'allowComments\' flag&quot;, errTrailingComma = &quot;trailing comma not allowed, please set \'trailingComma\' flag&quot;,
+  errOrphanSurrogate = &quot;unpaired unicode surrogate&quot;,
   errNonPortableInt = &quot;number is outside the range of portable values&quot;,
   errCustomIntExpected = &quot;not a customised integer&quot;,
   errCustomBlobExpected = &quot;not a customised quoted blob&quot;,
@@ -237,7 +238,8 @@
   <span class="Identifier">errUnexpectedEof</span> <span class="Other">=</span> <span class="StringLit">&quot;unexpected end of file&quot;</span><span class="Other">,</span>
   <span class="Identifier">errCommentExpected</span> <span class="Other">=</span> <span class="StringLit">&quot;comment expected&quot;</span><span class="Other">,</span>
   <span class="Identifier">errBoolExpected</span> <span class="Other">=</span> <span class="StringLit">&quot;boolean value expected&quot;</span><span class="Other">,</span>
-  <span class="Identifier">errNullExpected</span> <span class="Other">=</span> <span class="StringLit">&quot;null value expected&quot;</span><span class="Other">,</span> <span class="Identifier">errCommentNotAllowed</span> <span class="Other">=</span> <span class="StringLit">&quot;comment not allowed, please set \'allowComments\' flag&quot;</span><span class="Other">,</span> <span class="Identifier">errTrailingComma</span> <span class="Other">=</span> <span class="StringLit">&quot;trailing comma not allowed, please set \'trailingComma\' flag&quot;</span><span class="Other">,</span> <span class="Identifier">errOrphanSurrogate</span> <span class="Other">=</span> <span class="StringLit">&quot;unicode surrogates must be followed by another unicode character&quot;</span><span class="Other">,</span>
+  <span class="Identifier">errNullExpected</span> <span class="Other">=</span> <span class="StringLit">&quot;null value expected&quot;</span><span class="Other">,</span> <span class="Identifier">errCommentNotAllowed</span> <span class="Other">=</span> <span class="StringLit">&quot;comment not allowed, please set \'allowComments\' flag&quot;</span><span class="Other">,</span> <span class="Identifier">errTrailingComma</span> <span class="Other">=</span> <span class="StringLit">&quot;trailing comma not allowed, please set \'trailingComma\' flag&quot;</span><span class="Other">,</span>
+  <span class="Identifier">errOrphanSurrogate</span> <span class="Other">=</span> <span class="StringLit">&quot;unpaired unicode surrogate&quot;</span><span class="Other">,</span>
   <span class="Identifier">errNonPortableInt</span> <span class="Other">=</span> <span class="StringLit">&quot;number is outside the range of portable values&quot;</span><span class="Other">,</span>
   <span class="Identifier">errCustomIntExpected</span> <span class="Other">=</span> <span class="StringLit">&quot;not a customised integer&quot;</span><span class="Other">,</span>
   <span class="Identifier">errCustomBlobExpected</span> <span class="Other">=</span> <span class="StringLit">&quot;not a customised quoted blob&quot;</span><span class="Other">,</span>
@@ -347,8 +349,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L849" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L849" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L864" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L864" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -403,8 +405,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L740" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L740" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L755" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L755" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -432,8 +434,8 @@
   <dd>
     
     Variant of scanString that avoids copying into <tt class="docutils literal"><span class="pre"><span class="Identifier">buf</span></span></tt> for content that does not require unescaping. Otherwise, <tt class="docutils literal"><span class="pre"><span class="Identifier">buf</span></span></tt> is overwritten with the unescaped content. Reading from the stream again invalidates the returned buffer.
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L632" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L632" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L647" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L647" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -446,8 +448,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L655" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L655" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L670" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L670" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -474,8 +476,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L658" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L658" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L673" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L673" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -496,8 +498,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L784" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L784" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L799" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L799" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -512,8 +514,8 @@
   <dd>
     
     
-    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L661" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L661" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/status-im/nim-json-serialization/tree/master/json_serialization/lexer.nim#L676" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/status-im/nim-json-serialization/edit/devel/json_serialization/lexer.nim#L676" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -535,7 +537,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-04 08:48:28 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-05 12:50:15 UTC</small>
       </div>
     </div>
   </div>
