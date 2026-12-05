@@ -520,15 +520,11 @@ proc scanString*[T](lex: var JsonLexer, val: var T, limit: int)
       elif c < 0x800'u32: 2
       elif c < 0x10000'u32: 3
       else: 4
+    if limit > 0 and strLen + n > limit:
+      error errStringLengthLimit
     when T is string:
-      if limit > 0 and strLen + n > limit:
-        error errStringLengthLimit
       val.add Rune(c)
-      inc strLen, n
-    else:
-      if limit > 0 and strLen + n > limit:
-        error errStringLengthLimit
-      inc strLen, n
+    inc strLen, n
 
   lex.advance
 
