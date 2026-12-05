@@ -41,7 +41,7 @@ type
     errNullExpected         = "null value expected"
     errCommentNotAllowed    = "comment not allowed, please set 'allowComments' flag"
     errTrailingComma        = "trailing comma not allowed, please set 'trailingComma' flag"
-    errOrphanSurrogate      = "unicode surrogates must be followed by another unicode character"
+    errOrphanSurrogate      = "unpaired unicode surrogate"
     errNonPortableInt       = "number is outside the range of portable values"
     errCustomIntExpected    = "not a customised integer"
     errCustomBlobExpected   = "not a customised quoted blob"
@@ -226,12 +226,12 @@ func hexCharValue(c: char): int =
   of 'A'..'F': ord(c) - ord('A') + 10
   else: -1
 
-proc scanHexRune(lex: var JsonLexer): int
+proc scanHexRune(lex: var JsonLexer): uint32
     {.gcsafe, raises: [IOError].} =
   for i in 0..3:
     let hexValue = hexCharValue lex.requireNextChar()
     if hexValue == -1: error errHexCharExpected
-    result = (result shl 4) or hexValue
+    result = (result shl 4) or uint32(hexValue)
 
 proc scanHex(lex: var JsonLexer): int
     {.gcsafe, raises: [IOError].} =
@@ -539,15 +539,16 @@ proc scanString*[T](lex: var JsonLexer, val: var T, limit: int)
       {.fatal: "`scanString` only accepts `string` or `JsonVoid`".}
 
   template appendRune(c: untyped) =
+    let n =
+      if c < 0x80'u32: 1
+      elif c < 0x800'u32: 2
+      elif c < 0x10000'u32: 3
+      else: 4
+    if limit > 0 and strLen + n > limit:
+      error errStringLengthLimit
     when T is string:
-      if limit > 0 and strLen + c.len > limit:
-        error errStringLengthLimit
-      val.add c
-      inc(strLen, c.len)
-    else:
-      if limit > 0 and strLen + c.len > limit:
-        error errStringLengthLimit
-      inc(strLen, c.len)
+      val.add Rune(c)
+    inc strLen, n
 
   lex.advance
 
@@ -607,16 +608,30 @@ proc scanString*[T](lex: var JsonLexer, val: var T, limit: int)
       of 'u':
         var rune = lex.scanHexRune()
         if not lex.ok: return
-        # Deal with surrogates
+        # Deal with surrogates.
+        # JSON \uXXXX escapes are UTF-16 code units (RFC 8259, section 7 "Strings":
+        # https://www.rfc-editor.org/rfc/rfc8259#section-7), so code points
+        # above U+FFFF appear as a high-surrogate code unit (U+D800..U+DBFF)
+        # followed by a low-surrogate code unit (U+DC00..U+DFFF).
+        # Unpaired surrogates are not valid Unicode code points (RFC 8259,
+        # section 8.2 "Unicode Characters":
+        # https://www.rfc-editor.org/rfc/rfc8259#section-8.2; The Unicode
+        # Standard, section 3.8 "Surrogates" and section 3.9 "Unicode
+        # Encoding Forms":
+        # https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/).
         if (rune and 0xfc00) == 0xd800:
+          # high surrogate: must be followed by a low surrogate
           if lex.requireNextChar() != '\\': error errOrphanSurrogate
           if lex.requireNextChar() != 'u': error errOrphanSurrogate
           let nextRune = lex.scanHexRune()
           if not lex.ok: return
-          if (nextRune and 0xfc00) == 0xdc00:
-            rune = 0x10000 + (((rune - 0xd800) shl 10) or (nextRune - 0xdc00))
+          if (nextRune and 0xfc00) != 0xdc00: error errOrphanSurrogate
+          rune = 0x10000 + (((rune - 0xd800) shl 10) or (nextRune - 0xdc00))
+        elif (rune and 0xfc00) == 0xdc00:
+          # lone low surrogate
+          error errOrphanSurrogate
 
-        appendRune toUTF8(Rune(rune))
+        appendRune rune
       else:
         if relaxedEscape notin lex.flags:
           error errRelaxedEscape
