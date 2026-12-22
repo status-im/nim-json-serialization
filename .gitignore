@@ -5,3 +5,5 @@ nimble-win.paths
 nimble-linux.paths
 build/
 vendor/
+nimble.paths
+nimbledeps
